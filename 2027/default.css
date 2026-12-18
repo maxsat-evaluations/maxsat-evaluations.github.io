@@ -26,7 +26,7 @@ body {
 	padding-top: 10px;
 }
 
-p,code,ul {padding-bottom: 1.2em;}
+p,code,ul,ol {padding-bottom: 1.2em;}
 
 li {list-style: none;}
 

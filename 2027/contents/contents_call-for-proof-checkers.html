@@ -2,38 +2,42 @@
 
 <h1>Call for Proof Checkers</h1>
 
-MSE 2027 introduces a new <a href="certified.html"><b>Certified Track</b></a>. Introducing this track
+MSE 2027 introduces a new <a href="certified.html"><b>Certified Track</b></a>. This track
 serves a twofold objective:
 <ol>
-  <li>to improve the robustness of solvers participating in the main track, and</li>
-  <li>to support research on proof logging for MaxSAT solvers.</li>
+  <li>to support research on proof logging for MaxSAT solvers, and</li>
+  <li>to improve the robustness of MaxSAT solvers.</li>
 </ol>
 
-<p>To this end, we invite developers of proof checkers to submit a proposal by <b>15 February 2027</b> to
+<p>To this end, we invite developers of proof checkers to submit their checkers by <b>15 February 2027</b> to
 <a href="mailto:maxsatevaluation@gmail.com">maxsatevaluation@gmail.com</a>, using the subject title
-"MSE27 proof checker submission".
-</p>
-
-<h3>Proposal Contents</h3>
-
-The submitted proposal should consist of a single zip or gzipped tar package, containing:
-<ol>
-  <li>The source code of the proof checker.</li>
-  <li>A statically linked binary, together with a run script named "call-&lt;proofcheckername&gt;.sh" (see below for its calling convention).</li>
-  <li>A document that explains the proof system in detail.</li>
-  <li>Some examples of proofs with a WCNF instance.</li>
-</ol>
-
-<p>The run script is called with two arguments, namely a WCNF file and a proof file, in that order, and
-invokes the proof checker on these arguments. On success, the last line printed to standard output should
-be "Success &lt;optimal-value&gt;", where &lt;optimal-value&gt; is the value that was proven to be optimal,
-or "UNSAT" if the instance was unsatisfiable. If proof checking was not successful, the last line should
-instead be "Fail".</p>
+"MSE27 proof checker submission".</p>
 
 <h3>Proof System Requirements</h3>
 
-<p>The proposed proof checker needs to run in polynomial time in the size of the proof and the size of
+<p>Proof checkers need to run in polynomial time in the size of the proof and the size of
 the instance.</p>
 
 <p>In subsequent editions, proof checkers will be required to be formally verified. For this first
 edition of the track, however, proof checkers that are not formally verified are also welcome.</p>
+
+<h3>Submission Contents</h3>
+
+The submission should consist of a single zip or gzipped tar package, containing:
+<ol>
+  <li>The source code of the proof checker.</li>
+  <li>A statically linked Linux binary, together with a Bash run script named "call-&lt;proofcheckername&gt;.sh" (see below for its calling convention).</li>
+  <li>A system description that explains both the theoretical proof system and the proof checker in detail.</li>
+  <li>A few example proofs, each together with the WCNF instance it refers to.</li>
+</ol>
+
+<p>The run script is called with two arguments, namely a WCNF file and a proof file, in that order, and
+invokes the proof checker on these arguments.
+On success, the last line printed to standard output should be "Success &lt;optimal-value&gt;" if the proof shows that &lt;optimal-value&gt; is the optimal value, or "Success UNSAT" if it shows that the instance is unsatisfiable.
+If proof checking was not successful, the last line should
+instead be "Fail".</p>
+
+<p>If your checker cannot be statically linked (for example, because it is implemented in an interpreted language), please contact the organizers to see if we can get it running in the execution environment.</p>
+
+<p>If your checker is formally verified, please describe in the system description which properties
+were verified and which tools or methods were used to verify them.</p>
